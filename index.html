@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planly — Tu calendario de planes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-dot"></div>
+          Planly
+        </div>
+        <nav>
+          <div class="nav-item active" data-view="calendar">
+            <span class="nav-icon">📅</span> Calendario
+          </div>
+          <div class="nav-item" data-view="planes">
+            <span class="nav-icon">✈️</span> Planes
+          </div>
+          <div class="nav-item" data-view="nuevo">
+            <span class="nav-icon">＋</span> Nuevo plan
+          </div>
+          <div class="nav-item" data-view="tracking">
+            <span class="nav-icon">📊</span> Tracking
+          </div>
+          <div class="nav-item" data-view="compartir">
+            <span class="nav-icon">👥</span> Compartir
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-chip" id="current-user-chip"></div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="main">
+        <!-- CALENDAR VIEW -->
+        <div class="view active" id="view-calendar">
+          <div class="section-title">Calendario <span class="badge" id="cal-badge"></span></div>
+          <div class="cal-nav">
+            <button class="cal-btn" id="prev-month">‹</button>
+            <span id="cal-month-label"></span>
+            <button class="cal-btn" id="next-month">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div id="selected-day-info"></div>
+        </div>
+
+        <!-- PLANES VIEW -->
+        <div class="view" id="view-planes">
+          <div class="section-title">Todos los planes</div>
+          <div id="planes-list"></div>
+        </div>
+
+        <!-- NUEVO PLAN VIEW -->
+        <div class="view" id="view-nuevo">
+          <div class="section-title">Nuevo plan</div>
+          <div class="form-group">
+            <label class="form-label">Nombre del plan</label>
+            <input class="form-input" id="plan-nombre" placeholder="Cena en familia, Viaje a Sevilla..." />
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label class="form-label">Fecha</label>
+              <input class="form-input" type="date" id="plan-fecha" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Categoría</label>
+              <select class="form-input" id="plan-cat">
+                <option value="food">🍽 Restaurante / Comida</option>
+                <option value="travel">✈️ Viaje</option>
+                <option value="culture">🎭 Cultura / Ocio</option>
+                <option value="other">📌 Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lugar</label>
+            <input class="form-input" id="plan-lugar" placeholder="Nombre del restaurante, sitio..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Web del sitio (opcional)</label>
+            <input class="form-input" id="plan-web" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dirección o ciudad</label>
+            <input class="form-input" id="plan-ubicacion" placeholder="Calle Gran Vía 10, Madrid..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notas</label>
+            <textarea class="form-input" id="plan-notas" placeholder="Apuntes sobre el plan, qué pedisteis, qué os gustó..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Valoración (1–10)</label>
+            <div class="score-picker" id="score-picker"></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <button class="btn btn-primary" id="save-plan-btn">Guardar plan</button>
+            <button class="btn btn-ghost" id="cancel-plan-btn">Cancelar</button>
+          </div>
+          <div id="save-msg" class="save-msg">✓ Plan guardado correctamente</div>
+        </div>
+
+        <!-- TRACKING VIEW -->
+        <div class="view" id="view-tracking">
+          <div class="section-title">Tracking <span class="badge">Resumen</span></div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div id="score-dist"></div>
+          <div class="two-col" style="margin-top:20px;">
+            <div>
+              <div class="section-title" style="font-size:15px;">🏆 Best planes</div>
+              <div class="rank-list" id="best-list"></div>
+            </div>
+            <div>
+              <div class="section-title" style="font-size:15px;">💔 Worst planes</div>
+              <div class="rank-list" id="worst-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPARTIR VIEW -->
+        <div class="view" id="view-compartir">
+          <div class="section-title">Compartir calendario</div>
+          <div class="form-group">
+            <label class="form-label">Invitar persona por email</label>
+            <div style="display:flex;gap:8px;">
+              <input class="form-input" id="invite-email" placeholder="amigo@email.com" style="flex:1;" />
+              <input class="form-input" id="invite-name" placeholder="Nombre" style="width:120px;" />
+              <button class="btn btn-primary" id="invite-btn">Invitar</button>
+            </div>
+          </div>
+          <div id="invite-msg" class="invite-msg"></div>
+          <div class="form-label" style="margin-bottom:8px;">Personas con acceso</div>
+          <div class="shared-users" id="shared-users-list"></div>
+          <div style="margin-top:24px;padding:16px;background:#161b22;border:1px solid #21262d;border-radius:12px;">
+            <div class="form-label" style="margin-bottom:10px;">Leyenda de colores</div>
+            <div id="color-legend"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <div class="modal-title">
+          <span id="modal-title-text"></span>
+          <button class="close-btn" id="modal-close">×</button>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- DAY QUICK PANEL -->
+    <div class="modal-overlay" id="day-panel">
+      <div class="modal-box">
+        <div class="modal-title">
+          <span id="day-panel-title"></span>
+          <button class="close-btn" id="day-panel-close">×</button>
+        </div>
+        <div id="day-panel-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
